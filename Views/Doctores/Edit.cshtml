@@ -1,0 +1,23 @@
+﻿@model Doctor
+
+<div class="container">
+    <h2>Editar</h2>
+    <form method="post">
+        <label class="form-label">ID Hospital</label>
+        <input type="text" class="form-control" name="idhospital" value="@Model.IdHospital" />
+
+        <label class="form-label">ID Doctor</label>
+        <input type="text" class="form-control" name="iddoctor" value="@Model.IdDoctor" readonly />
+
+        <label class="form-label">Apellido</label>
+        <input type="text" class="form-control" name="apellido" value="@Model.Apellido" />
+
+        <label class="form-label">Especialidad</label>
+        <input type="text" class="form-control" name="especialidad" value="@Model.Especialidad" />
+
+        <label class="form-label">Salario</label>
+        <input type="text" class="form-control" name="salario" value="@Model.Salario" />
+
+        <button class="btn btn-success">Modificar</button>
+    </form>
+</div>

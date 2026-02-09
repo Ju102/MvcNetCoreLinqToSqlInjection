@@ -1,0 +1,41 @@
+﻿@model List<Doctor>
+
+<div class="container">
+    <h2>Buscar por Especialidad</h2>
+    <form method="post">
+        <label class="form-label">Introducir búsqueda:</label>
+        <input class="form-control" type="text" name="search" />
+        <button class="btn btn-success ms-auto me-auto d-flex my-2">Buscar</button>
+
+        @if (Model != null)
+        {
+            <hr />
+            <table class="table table-bordered table-primary">
+                <thead>
+                    <tr>
+                        <th>Apellido</th>
+                        <th>Especialidad</th>
+                        <th>Salario</th>
+                        <th>ID Hospital</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Doctor doctor in Model)
+                    {
+                        <tr>
+                            <td>@doctor.Apellido</td>
+                            <td>@doctor.Especialidad</td>
+                            <td>@doctor.Salario</td>
+                            <td>@doctor.IdHospital</td>
+                            <td>
+                                <a class="btn btn-warning" asp-controller="Doctores" asp-action="Edit" asp-route-iddoctor="@doctor.IdDoctor">Editar</a>
+                                <a class="btn btn-danger" asp-controller="Doctores" asp-action="Delete" asp-route-iddoctor="@doctor.IdDoctor">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </form>
+</div>

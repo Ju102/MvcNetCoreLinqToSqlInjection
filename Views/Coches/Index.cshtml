@@ -1,0 +1,14 @@
+﻿@model ICoche
+
+<div class="container rounded-2 bg-primary-subtle p-3">
+    <img src="/images/@Model.Imagen" alt="@Model.Marca @Model.Modelo" style="width: 50%" />
+    <h2>@Model.Marca @Model.Modelo</h2>
+    <h5>Velocidad Máxima: @Model.VelocidadMaxima km/h</h5>
+    <h5>Velocidad Actual: @Model.Velocidad km/h</h5>
+
+    <form method="post">
+        <button class="btn btn-success" value="acelerar" name="accion">Acelerar</button>
+        <button class="btn btn-danger" value="frenar" name="accion">Frenar</button>
+    </form>
+
+</div>
